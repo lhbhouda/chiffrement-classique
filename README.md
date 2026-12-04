@@ -1,6 +1,6 @@
 # CryptoBox : chiffrement classique en Python
 
-Projet du module **Bio et Sécurisation des Données**.
+Projet du module **Bio et Sécurisation des Données** (M2 Bioinformatique).
 
 CryptoBox est un outil en ligne de commande qui chiffre, déchiffre et **casse** des messages avec cinq méthodes de cryptographie classique. Tous les algorithmes sont **codés à la main, sans aucune bibliothèque de cryptographie** : uniquement du Python standard.
 
@@ -37,7 +37,7 @@ CryptoBox est un outil en ligne de commande qui chiffre, déchiffre et **casse**
 ```bash
 git clone https://github.com/lhbhouda/chiffrement-classique.git
 cd chiffrement-classique
-python3 part1.py
+python3 cryptobox.py
 ```
 
 Les messages et les clés sont **saisis à la main** dans le terminal.
@@ -90,9 +90,9 @@ Chaque lettre est **décalée de `k` positions** dans l'alphabet, avec un retour
 
 ### Formules
 
-C = (M + k) \b mod 26
+$$C = (M + k) \bmod 26$$
 
-M = (C - k) \b mod 26
+$$M = (C - k) \bmod 26$$
 
 où `M` est le numéro de la lettre du message clair et `C` celui de la lettre chiffrée.
 
@@ -207,9 +207,9 @@ Clé      : Q W E R T Y U I O P A S D F G H J K L Z X C V B N M
 
 On note `K[i]` la lettre de la clé à la position `i`.
 
-C_i = K[M_i] 
+$$C_i = K[M_i]$$
 
-M_i = K^{-1}[C_i] 
+$$M_i = K^{-1}[C_i]$$
 
 où `K⁻¹[c]` est la **position** de la lettre `c` dans la clé.
 
@@ -275,8 +275,7 @@ Les lettres ne changent pas, seul leur **ordre** change. La clé est un **mot-cl
 
 Avec `n` lettres et un mot-clé de `c` lettres :
 
-nombre de lignes = ⌈ n / c ⌉
-nombre de X ajoutés = (−n) mod c
+$$\text{lignes} = \left\lceil \frac{n}{c} \right\rceil \qquad \text{nombre de } X \text{ ajoutés} = (-n) \bmod c$$
 
 ### Exemple : `RENDEZVOUSAMIDI` avec le mot-clé `PORTE`
 
@@ -350,9 +349,9 @@ Vigenère est un César dont le **décalage change à chaque lettre**, en suivan
 
 Soit `K` le mot-clé de longueur `L`, et `j` le nombre de lettres déjà traitées (la clé n'avance que sur les lettres) :
 
-C_i = (M_i + K_{j \bmod L}) \bmod 26
+$$C_i = (M_i + K_{j \bmod L}) \bmod 26$$
 
-M_i = (C_i - K_{j \bmod L}) \bmod 26
+$$M_i = (C_i - K_{j \bmod L}) \bmod 26$$
 
 Les espaces, chiffres et signes de ponctuation sont recopiés sans consommer de lettre de clé.
 
@@ -416,7 +415,7 @@ La clé **se répète**. Si on connaît sa longueur `L`, les lettres aux positio
 3. Dans chaque colonne, repérer la lettre la plus fréquente : c'est un `E` chiffré.
 4. Calculer le décalage, qui est la lettre de clé :
 
-k_j = (f_j - 4) \b mod 26
+$$k_j = (f_j - 4) \bmod 26$$
 
 où `f_j` est le numéro de la lettre la plus fréquente de la colonne `j`, et `4` le numéro de `E`.
 
@@ -439,6 +438,7 @@ def vigenere_casser(texte, longueur):
 ### Exécution : longueur connue (option 6)
 
 Exemple sur un texte d'essai chiffré avec la clé `LUNE` (le texte complet est collé, puis une ligne vide valide la saisie) :
+
 
 <details>
 <summary>Voir la sortie en texte</summary>
@@ -531,7 +531,8 @@ Ces chiffrements sont **historiques** et ne protègent plus rien aujourd'hui. Le
 ```
 chiffrement-classique/
 ├── cryptobox.py     # l'outil complet (briques 1 et 2)
-├── README.md        # ce fichier
+└── README.md        # ce fichier
+
 ```
 
 ### Organisation du code
