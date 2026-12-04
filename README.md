@@ -37,7 +37,7 @@ CryptoBox est un outil en ligne de commande qui chiffre, déchiffre et **casse**
 ```bash
 git clone https://github.com/lhbhouda/chiffrement-classique.git
 cd chiffrement-classique
-python3 cryptobox.py
+python3 part1.py
 ```
 
 Les messages et les clés sont **saisis à la main** dans le terminal.
@@ -530,7 +530,7 @@ Ces chiffrements sont **historiques** et ne protègent plus rien aujourd'hui. Le
 
 ```
 chiffrement-classique/
-├── cryptobox.py     # l'outil complet (briques 1 et 2)
+├── part1.py     # l'outil complet (briques 1 et 2)
 └── README.md        # ce fichier
 
 ```
