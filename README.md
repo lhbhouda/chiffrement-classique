@@ -27,10 +27,9 @@ CryptoBox est un outil en ligne de commande qui chiffre, déchiffre et **casse**
 9. [Casseur de Vigenère](#9-casseur-de-vigenère)
 10. [RSA jouet](#10-rsa-jouet)
 11. [Empreintes SHA-256](#11-empreintes-sha-256)
-12. [Chiffrement hybride et signature numérique](#12-chiffrement-hybride-et-signature-numérique)
-13. [Tests](#13-tests)
-14. [Comparaison des algorithmes](#14-comparaison-des-algorithmes)
-15. [Structure du dépôt](#15-structure-du-dépôt)
+12. [Tests](#13-tests)
+13. [Comparaison des algorithmes](#14-comparaison-des-algorithmes)
+14. [Structure du dépôt](#15-structure-du-dépôt)
 
 ---
 
@@ -920,41 +919,6 @@ Mot de passe trouvé : CLES   (42711 essais, 0.02 s)
 </details>
 
 Quelques centaines de milliers d'essais prennent une fraction de seconde. C'est pourquoi les vrais systèmes ajoutent un **sel** aléatoire, différent pour chaque utilisateur, avant de hacher : deux mots de passe identiques n'ont alors pas la même empreinte, et les tables d'empreintes précalculées deviennent inutiles. Et surtout, il faut des mots de passe **longs**, car chaque lettre en plus multiplie le temps de recherche.
-
----
-
-## 12. Chiffrement hybride et signature numérique
-
-Ces deux notions, vues en cours, ne sont pas codées dans l'outil mais elles montrent à quoi servent RSA et SHA-256 dans la pratique.
-
-### Chiffrement hybride
-
-RSA est **lent**, donc on ne chiffre pas les données avec. On l'utilise seulement pour **transporter une clé AES** tirée au hasard. Les données elles-mêmes sont chiffrées en AES, qui est très rapide. C'est le principe de HTTPS.
-
-1. L'émetteur tire une clé AES au hasard.
-2. Il la chiffre avec la **clé publique RSA** du destinataire et l'envoie.
-3. Le destinataire retrouve la clé AES avec sa **clé privée**.
-4. Les deux échangent ensuite leurs données chiffrées en AES.
-
-On résout ainsi le problème de départ (partager une clé sans s'être rencontrés) sans perdre la vitesse du chiffrement symétrique.
-
-### Signature numérique
-
-**Signer** un document : on calcule son empreinte SHA-256, puis on la **chiffre avec sa clé privée**.
-
-**Vérifier** une signature :
-
-1. hacher le document reçu ;
-2. « ouvrir » la signature avec la **clé publique** du signataire pour retrouver l'empreinte ;
-3. comparer les deux empreintes : si elles sont égales, la signature est valide.
-
-Cela garantit :
-
-- **l'authenticité** : seul le propriétaire de la clé privée a pu signer ;
-- **l'intégrité** : si le document a changé, l'empreinte n'est plus la même ;
-- **la non-répudiation** : le signataire ne peut pas nier avoir signé.
-
-Un **certificat** est la signature d'une autorité de certification qui atteste le lien entre une personne (ou un site) et sa clé publique.
 
 ---
 
